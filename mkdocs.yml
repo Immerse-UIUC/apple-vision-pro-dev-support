@@ -1,0 +1,49 @@
+site_name: Apple Vision Pro Developer Support
+site_description: Living setup-to-deploy support guides for Apple Vision Pro and visionOS developers.
+strict: true
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: black
+      accent: teal
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - meta
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+nav:
+  - Home: index.md
+  - Setup to Deploy:
+      - Overview: setup-to-deploy/index.md
+      - Prerequisites: setup-to-deploy/prerequisites.md
+      - Accounts and Program Access: setup-to-deploy/accounts.md
+      - Xcode and visionOS SDK: setup-to-deploy/toolchain.md
+      - Device and Network Prep: setup-to-deploy/device-prep.md
+      - Signing and Entitlements: setup-to-deploy/signing.md
+      - Minimal Sample App: setup-to-deploy/sample-app.md
+      - Deploy and Capture Evidence: setup-to-deploy/deploy.md
+      - Troubleshooting: setup-to-deploy/troubleshooting.md
+  - Reference:
+      - Agent Usage: reference/agent-usage.md
+      - Source Provenance: reference/source-provenance.md
+      - Version Tracker: reference/version-tracker.md
+      - Contributor Playbook: reference/contributor-playbook.md

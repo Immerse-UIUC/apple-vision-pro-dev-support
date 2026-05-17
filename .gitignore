@@ -1,0 +1,17 @@
+.DS_Store
+.venv/
+site/
+.mkdocs-cache/
+__pycache__/
+*.pyc
+
+# Xcode user/local state
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Local/private imports
+sources/imports/private/
+sources/imports/raw/
+

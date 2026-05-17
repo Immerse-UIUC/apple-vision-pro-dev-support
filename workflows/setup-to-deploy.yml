@@ -1,0 +1,129 @@
+version: 1
+id: setup-to-deploy
+title: "Apple Vision Pro setup to deploy"
+status: draft
+audience: "Academic developers and technically capable beginners"
+owner: "XR Developer Support Maintainers"
+checkpoints:
+  - id: prerequisites
+    title: "Confirm machine and session prerequisites"
+    guide: "docs/setup-to-deploy/prerequisites.md"
+    human_steps:
+      - "Confirm the Mac can install the Xcode version needed for the target visionOS SDK."
+      - "Confirm administrator access or an institutional support path."
+      - "Confirm internet access to Apple Developer, App Store, GitHub, and required package registries."
+    validation:
+      command: "./scripts/avp-doctor.zsh --check prerequisites"
+      expected: "Doctor reports macOS, architecture, Python, Git, and network status."
+    failure_states:
+      - symptom: "Network or permissions prevent installing developer tools."
+        recovery: "Use the prerequisites guide to escalate to local IT or choose a prepared lab machine."
+        source_ids: ["apple-visionos-docs"]
+    recovery_links:
+      - "docs/setup-to-deploy/prerequisites.md"
+  - id: accounts
+    title: "Clarify Apple account and team access"
+    guide: "docs/setup-to-deploy/accounts.md"
+    human_steps:
+      - "Identify whether the developer uses a personal Apple ID, individual membership, or organization team."
+      - "Confirm who can accept agreements and manage team roles."
+      - "Decide whether physical device deployment is in scope."
+    validation:
+      command: "Human confirmation required; no script should collect Apple ID credentials."
+      expected: "Developer knows which Apple ID and team path they will use."
+    failure_states:
+      - symptom: "Developer cannot access the expected team in Xcode or Apple Developer."
+        recovery: "Ask the team administrator to confirm membership, agreements, and permissions."
+        source_ids: ["apple-developer-account-help", "apple-developer-program-enrollment"]
+    recovery_links:
+      - "docs/setup-to-deploy/accounts.md"
+  - id: toolchain
+    title: "Install and select full Xcode with visionOS support"
+    guide: "docs/setup-to-deploy/toolchain.md"
+    human_steps:
+      - "Install full Xcode."
+      - "Select the full Xcode developer directory."
+      - "Install the visionOS SDK and Simulator runtime supported by the target app."
+    validation:
+      command: "./scripts/avp-doctor.zsh --check toolchain"
+      expected: "Doctor reports full Xcode, visionOS SDK entries, and Simulator runtime status where available."
+    failure_states:
+      - symptom: "xcodebuild requires Xcode but active developer directory is Command Line Tools."
+        recovery: "Install full Xcode and run sudo xcode-select with the Xcode developer path."
+        source_ids: ["apple-xcode-devices-simulator"]
+      - symptom: "No visionOS SDK or Simulator runtime appears."
+        recovery: "Install the visionOS platform/runtime from Xcode Settings and re-run the checks."
+        source_ids: ["apple-visionos-docs", "apple-visionos-release-notes"]
+    recovery_links:
+      - "docs/setup-to-deploy/toolchain.md"
+      - "docs/setup-to-deploy/troubleshooting.md"
+  - id: device-prep
+    title: "Prepare Apple Vision Pro when device deployment is needed"
+    guide: "docs/setup-to-deploy/device-prep.md"
+    human_steps:
+      - "Start with Simulator unless the prototype needs device-only behavior."
+      - "Confirm headset ownership, Apple ID policy, network access, and Developer Mode."
+      - "Pair the headset through Xcode Devices and Simulator."
+    validation:
+      command: "./scripts/avp-doctor.zsh --check device"
+      expected: "Doctor prints Simulator/device discovery commands and local runtime state without collecting private device details."
+    failure_states:
+      - symptom: "Headset does not appear in Xcode."
+        recovery: "Check Developer Mode, local network rules, device state, and Xcode Devices and Simulator."
+        source_ids: ["apple-xcode-devices-simulator", "apple-xcode-developer-mode"]
+    recovery_links:
+      - "docs/setup-to-deploy/device-prep.md"
+      - "docs/setup-to-deploy/troubleshooting.md"
+  - id: signing
+    title: "Use the simplest signing path for the baseline sample"
+    guide: "docs/setup-to-deploy/signing.md"
+    human_steps:
+      - "Use automatic signing for the minimal sample."
+      - "Select a known team."
+      - "Use a unique bundle identifier."
+      - "Avoid advanced entitlements until the baseline deploy succeeds."
+    validation:
+      command: "Open the sample target in Xcode and confirm signing team and bundle identifier."
+      expected: "Xcode can create or select the required signing assets for the chosen destination."
+    failure_states:
+      - symptom: "Signing for the sample app fails."
+        recovery: "Check team membership, bundle identifier uniqueness, agreements, profiles, and entitlement requests."
+        source_ids: ["apple-developer-account-help"]
+    recovery_links:
+      - "docs/setup-to-deploy/signing.md"
+      - "docs/setup-to-deploy/troubleshooting.md"
+  - id: sample-build
+    title: "Build the minimal sample app"
+    guide: "docs/setup-to-deploy/sample-app.md"
+    human_steps:
+      - "Open or build samples/MinimalVisionOSApp."
+      - "Use a visionOS Simulator destination first."
+      - "Do not add dependencies before the baseline build succeeds."
+    validation:
+      command: "xcodebuild -project samples/MinimalVisionOSApp/MinimalVisionOSApp.xcodeproj -scheme MinimalVisionOSApp -destination 'generic/platform=visionOS Simulator' build"
+      expected: "The sample app builds for visionOS Simulator."
+    failure_states:
+      - symptom: "Build fails before compiling app code."
+        recovery: "Run the doctor script and resolve Xcode, SDK, runtime, or signing issues first."
+        source_ids: ["apple-xcode-devices-simulator"]
+    recovery_links:
+      - "docs/setup-to-deploy/sample-app.md"
+      - "docs/setup-to-deploy/troubleshooting.md"
+  - id: deploy-capture
+    title: "Deploy and capture evidence"
+    guide: "docs/setup-to-deploy/deploy.md"
+    human_steps:
+      - "Run in Simulator or on device."
+      - "Record Xcode, SDK/runtime, destination, result, and exact errors."
+      - "Add a sanitized field report for non-obvious failures."
+    validation:
+      command: "Human evidence capture using docs/setup-to-deploy/deploy.md."
+      expected: "Successful run or a field report with exact error text and environment details."
+    failure_states:
+      - symptom: "The result cannot be reproduced or diagnosed."
+        recovery: "Capture baseline evidence before attempting more fixes."
+        source_ids: ["workflow-setup-to-deploy"]
+    recovery_links:
+      - "docs/setup-to-deploy/deploy.md"
+      - "sources/imports/README.md"
+

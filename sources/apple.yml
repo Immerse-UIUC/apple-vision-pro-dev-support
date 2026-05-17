@@ -1,0 +1,59 @@
+version: 1
+checked_on: "2026-05-06"
+owner: "XR Developer Support Maintainers"
+sources:
+  - id: apple-visionos-docs
+    tier: official
+    title: "visionOS documentation"
+    url: "https://developer.apple.com/documentation/visionos/"
+    date_checked: "2026-05-06"
+    owner: "XR Developer Support Maintainers"
+    review_status: seeded
+    confidence: medium
+    notes: "Official Apple overview for visionOS frameworks and development entry points. Apple documentation pages may require JavaScript in a browser."
+  - id: apple-visionos-release-notes
+    tier: official
+    title: "visionOS release notes"
+    url: "https://developer.apple.com/documentation/visionos-release-notes/visionos-release-notes"
+    date_checked: "2026-05-06"
+    owner: "XR Developer Support Maintainers"
+    review_status: seeded
+    confidence: medium
+    notes: "Use before each cohort to check OS, SDK, simulator, and device behavior changes."
+  - id: apple-xcode-devices-simulator
+    tier: official
+    title: "Devices and Simulator"
+    url: "https://developer.apple.com/documentation/xcode/devices-and-simulator"
+    date_checked: "2026-05-06"
+    owner: "XR Developer Support Maintainers"
+    review_status: seeded
+    confidence: medium
+    notes: "Official Xcode documentation for managing simulators and devices."
+  - id: apple-xcode-developer-mode
+    tier: official
+    title: "Enabling Developer Mode on a device"
+    url: "https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device"
+    date_checked: "2026-05-06"
+    owner: "XR Developer Support Maintainers"
+    review_status: seeded
+    confidence: medium
+    notes: "Official Developer Mode guidance for running development-signed apps on devices."
+  - id: apple-developer-account-help
+    tier: official
+    title: "Apple Developer account help"
+    url: "https://developer.apple.com/help/account/"
+    date_checked: "2026-05-06"
+    owner: "XR Developer Support Maintainers"
+    review_status: seeded
+    confidence: medium
+    notes: "Use for account roles, team administration, certificates, identifiers, profiles, and agreements."
+  - id: apple-developer-program-enrollment
+    tier: official
+    title: "Apple Developer Program enrollment"
+    url: "https://developer.apple.com/programs/enroll/"
+    date_checked: "2026-05-06"
+    owner: "XR Developer Support Maintainers"
+    review_status: seeded
+    confidence: medium
+    notes: "Use when explaining individual, organization, and institutional enrollment paths."
+

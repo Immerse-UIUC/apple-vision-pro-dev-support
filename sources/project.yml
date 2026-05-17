@@ -1,0 +1,23 @@
+version: 1
+checked_on: "2026-05-06"
+owner: "XR Developer Support Maintainers"
+sources:
+  - id: apple-source-ledger
+    tier: team-note
+    title: "Official Apple source ledger"
+    path: "sources/apple.yml"
+    date_checked: "2026-05-06"
+    owner: "XR Developer Support Maintainers"
+    review_status: seeded
+    confidence: medium
+    notes: "Local source index used by guide metadata and agents."
+  - id: workflow-setup-to-deploy
+    tier: team-note
+    title: "Setup to deploy guided workflow"
+    path: "workflows/setup-to-deploy.yml"
+    date_checked: "2026-05-06"
+    owner: "XR Developer Support Maintainers"
+    review_status: seeded
+    confidence: medium
+    notes: "Machine-readable checklist for the v1 vertical slice."
+
